@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التغذية الراجعة - اختبار كفايات لغوية ١-١</title>
+    
+    <!-- تحميل خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        blush: {
+                            50: '#FBF5F6',
+                            100: '#F8EDEF',
+                            200: '#F0D7DC',
+                            300: '#E2B8C0',
+                            500: '#C88A94',
+                            600: '#B87682',
+                            700: '#9A5D68',
+                            800: '#7C4852',
+                        },
+                        sand: {
+                            100: '#F3ECE5',
+                            200: '#EADFD8',
+                            300: '#DFCBB8',
+                            400: '#CBB19A',
+                        },
+                        cocoa: '#3E3436'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FAF6F0;
+            color: #3E3436;
+        }
+
+        /* إخفاء شريط التمرير في التبويبات وشريط الأرقام السريع على الجوال */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* تمييز البطاقة عند الانتقال السريع إليها */
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(184, 118, 130, 0.45); border-color: #B87682; }
+            70% { box-shadow: 0 0 0 10px rgba(184, 118, 130, 0); border-color: #B87682; }
+            100% { box-shadow: 0 0 0 0 rgba(184, 118, 130, 0); border-color: #EADFD8; }
+        }
+        .highlight-card {
+            animation: highlightPulse 1.4s ease-out;
+        }
+
+        /* تنسيقات الطباعة الرسمية بالتنسيق الوردي والبيج */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                margin: 0;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            #print-section {
+                display: block !important;
+                width: 100%;
+                padding: 28px;
+                border: 6px double #B87682;
+                border-radius: 18px;
+                background: #FAF6F0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
+        }
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== الترويسة الرسمية (وردي ترابي وبيج) ==================== -->
+    <header class="bg-blush-600 text-white shadow-sm no-print border-b-4 border-sand-300">
+        <div class="max-w-5xl mx-auto px-4 py-6">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 border-b border-white/20 pb-4 text-center sm:text-right">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center border border-white/25 shrink-0">
+                        <i class="fa-solid fa-feather-pointed text-xl text-blush-100"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-blush-100 font-medium">إدارة التعليم بالمدينة المنورة</p>
+                        <h2 class="text-base font-bold">الثانوية التاسعة والعشرون بالمدينة المنورة</h2>
+                    </div>
+                </div>
+                <span class="bg-white/15 text-white text-xs font-medium px-3.5 py-1.5 rounded-full border border-white/25">
+                    مادة: كفايات لغوية ١-١
+                </span>
+            </div>
+
+            <!-- العنوان الرئيسي وبيانات المعلمة والمديرة -->
+            <div class="pt-5 text-center space-y-2.5">
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+                    التغذية الراجعة لاختبار الفترة الثانية (١٤٤٨هـ)
+                </h1>
+                <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-1.5 text-sm text-blush-50 pt-1">
+                    <span><i class="fa-solid fa-chalkboard-user ml-1.5 text-sand-200"></i> معلمة المادة: <strong class="text-white">أ/ حسنه العلوي</strong></span>
+                    <span class="hidden sm:inline text-white/30">|</span>
+                    <span><i class="fa-solid fa-user-tie ml-1.5 text-sand-200"></i> مديرة المدرسة: <strong class="text-white">أ/ فردوس بلال</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== شريط التبويبات الثلاثة ==================== -->
+    <nav class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-sand-200 no-print">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4">
+            <div class="flex overflow-x-auto gap-2 py-3 no-scrollbar justify-start sm:justify-center">
+                <button onclick="switchTab('review')" id="tab-review" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-blush-600 text-white shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>استعراض التغذية الراجعة (٢٠)</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-white text-cocoa border border-sand-200 hover:bg-blush-100 cursor-pointer">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>تدريب التغذية الراجعة (٢٠)</span>
+                </button>
+                <button onclick="switchTab('report')" id="tab-report" class="tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-white text-cocoa border border-sand-200 hover:bg-blush-100 cursor-pointer">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>ملخص الإنجاز والطباعة</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== المحتوى الرئيسي ==================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 no-print">
+
+        <!-- 1) التبويب الأول: استعراض التغذية الراجعة -->
+        <section id="section-review" class="space-y-5">
+            <!-- شريط البحث والانتقال السريع برقم السؤال -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass text-blush-500 absolute right-4 top-1/2 -translate-y-1/2 text-sm"></i>
+                        <input type="text" id="search-input" oninput="filterReviewCards()" placeholder="ابحثي في نص السؤال أو المهارة أو الشرح..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-cream border border-sand-200 focus:ring-2 focus:ring-blush-500/30 focus:border-blush-500 outline-none transition text-sm text-cocoa placeholder-gray-400">
+                    </div>
+                    <button onclick="clearSearch()" id="clear-search-btn" class="hidden text-xs font-bold bg-blush-100 text-blush-700 hover:bg-blush-200 px-4 py-2.5 rounded-xl transition shrink-0 cursor-pointer">
+                        مسح البحث
+                    </button>
+                </div>
+
+                <!-- الانتقال السريع برقم السؤال من 1 إلى 20 -->
+                <div>
+                    <p class="text-xs font-bold text-blush-700 mb-2">
+                        <i class="fa-solid fa-arrow-down-short-wide ml-1"></i> انتقال سريع برقم السؤال:
+                    </p>
+                    <div id="quick-jump-container" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+
+            <!-- عدد النتائج عند البحث -->
+            <p id="search-count" class="text-xs font-bold text-blush-700 hidden px-1"></p>
+
+            <!-- حاوية بطاقات التغذية الراجعة الـ 20 -->
+            <div id="review-container" class="space-y-4"></div>
+
+            <!-- رسالة عدم وجود نتائج -->
+            <div id="no-results" class="hidden bg-white rounded-2xl p-8 border border-sand-200 text-center space-y-2">
+                <i class="fa-regular fa-face-frown text-3xl text-blush-300"></i>
+                <p class="text-sm font-bold text-cocoa">لم يتم العثور على أسئلة مطابقة لبحثكِ.</p>
+                <button onclick="clearSearch()" class="text-xs font-bold text-blush-600 hover:underline cursor-pointer">عرض جميع الأسئلة الـ ٢٠</button>
+            </div>
+
+            <div class="text-center pt-4">
+                <button onclick="switchTab('quiz')" class="inline-flex items-center gap-2 bg-blush-600 hover:bg-blush-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-sm transition cursor-pointer">
+                    <span>ابدئي تدريب التغذية الراجعة</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2) التبويب الثاني: تدريب التغذية الراجعة (اختبار تفاعلي) -->
+        <section id="section-quiz" class="hidden space-y-5">
+            <!-- شريط التقدم والنتيجة الفورية -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sand-200 shadow-sm sticky top-[68px] z-20">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-2.5">
+                    <div class="flex items-center gap-2 text-sm font-bold text-cocoa">
+                        <i class="fa-solid fa-circle-nodes text-blush-500"></i>
+                        <span>التقدم:</span>
+                        <span id="progress-text" class="text-blush-700">٠ من ٢٠ سؤالاً</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-bold">
+                        <span class="text-[#5B7A69]"><i class="fa-solid fa-check ml-1"></i> صحيح: <span id="score-correct">٠</span></span>
+                        <span class="text-blush-700"><i class="fa-solid fa-xmark ml-1"></i> خطأ: <span id="score-wrong">٠</span></span>
+                    </div>
+                </div>
+                <div class="w-full bg-sand-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" class="bg-blush-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- حاوية أسئلة التدريب الـ 20 -->
+            <div id="quiz-container" class="space-y-4"></div>
+
+            <!-- ملخص النتيجة النهائية بعد إكمال الـ 20 سؤالاً -->
+            <div id="quiz-summary" class="hidden bg-white rounded-2xl p-6 sm:p-8 border-2 border-blush-200 shadow-sm text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-blush-100 text-blush-600 flex items-center justify-center text-3xl border border-blush-200">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-cocoa">أتممتِ تدريب التغذية الراجعة</h3>
+                <p class="text-sm text-gray-500">درجتكِ في التدريب:</p>
+                <div class="text-4xl font-extrabold text-blush-700" id="final-score-display">٢٠ / ٢٠</div>
+                <p id="final-feedback-msg" class="text-sm sm:text-base font-medium text-cocoa max-w-lg mx-auto"></p>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="switchTab('report')" class="inline-flex items-center gap-2 bg-blush-600 hover:bg-blush-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition cursor-pointer">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>عرض ملخص الإنجاز والطباعة</span>
+                    </button>
+                    <button onclick="resetQuiz()" class="inline-flex items-center gap-2 bg-sand-100 hover:bg-sand-200 text-cocoa font-bold px-6 py-3 rounded-xl transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>إعادة التدريب</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3) التبويب الثالث: ملخص الإنجاز والطباعة -->
+        <section id="section-report" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sand-200 shadow-sm space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-16 h-16 mx-auto bg-blush-100 text-blush-600 rounded-2xl flex items-center justify-center text-3xl border border-blush-200">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-cocoa">ملخص الإنجاز والطباعة</h3>
+                    <p class="text-sm text-gray-500 max-w-lg mx-auto">
+                        أدخلي اسمكِ وفصلكِ أدناه لتحديث تقرير الإنجاز الرسمي قبل الطباعة أو الحفظ بصيغة PDF.
+                    </p>
+                </div>
+
+                <!-- حقول إدخال بيانات الطالبة -->
+                <div class="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cream p-4 sm:p-5 rounded-2xl border border-sand-200">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold text-blush-700 mb-1.5">
+                            <i class="fa-regular fa-user ml-1"></i> اسم الطالبة:
+                        </label>
+                        <input type="text" id="student-name" placeholder="اكتبي اسمكِ الرباعي" oninput="updateStudentData()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sand-200 focus:ring-2 focus:ring-blush-500/30 focus:border-blush-500 outline-none transition text-sm text-cocoa placeholder-gray-400">
+                    </div>
+                    <div>
+                        <label for="student-class" class="block text-xs font-bold text-blush-700 mb-1.5">
+                            <i class="fa-solid fa-school ml-1"></i> الفصل:
+                        </label>
+                        <input type="text" id="student-class" placeholder="مثال: أول ثانوي / ١" oninput="updateStudentData()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sand-200 focus:ring-2 focus:ring-blush-500/30 focus:border-blush-500 outline-none transition text-sm text-cocoa placeholder-gray-400">
+                    </div>
+                </div>
+
+                <!-- بطاقة معاينة التقرير -->
+                <div class="max-w-md mx-auto bg-blush-50 rounded-2xl p-5 border border-blush-200 text-right text-sm space-y-3">
+                    <div class="flex justify-between items-center border-b border-blush-200/70 pb-2">
+                        <span class="text-gray-500">اسم الطالبة:</span>
+                        <span id="preview-name" class="font-bold text-cocoa">لم يُكتب بعد</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-blush-200/70 pb-2">
+                        <span class="text-gray-500">الفصل:</span>
+                        <span id="preview-class" class="font-bold text-cocoa">لم يُكتب بعد</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-blush-200/70 pb-2">
+                        <span class="text-gray-500">الأسئلة المُجاب عنها:</span>
+                        <span id="preview-answered" class="font-bold text-cocoa">٠ من ٢٠</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-1">
+                        <span class="text-gray-500">الدرجة النهائية:</span>
+                        <span id="preview-score" class="text-lg font-extrabold text-blush-700">٠ / ٢٠</span>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 bg-blush-600 hover:bg-blush-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-sm transition cursor-pointer">
+                        <i class="fa-solid fa-print"></i>
+                        <span>طباعة تقرير الإنجاز</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== قالب الطباعة الرسمي (يظهر فقط عند الطباعة) ==================== -->
+    <div id="print-section" class="print-only text-center">
+        <div class="flex justify-between items-start border-b-2 border-blush-500 pb-4 mb-6 text-right">
+            <div>
+                <p class="text-sm font-bold text-cocoa">المملكة العربية السعودية</p>
+                <p class="text-sm font-bold text-cocoa">وزارة التعليم</p>
+                <p class="text-sm font-bold text-cocoa">إدارة التعليم بالمدينة المنورة</p>
+                <p class="text-sm font-bold text-blush-700">الثانوية التاسعة والعشرون</p>
+            </div>
+            <div class="text-center">
+                <i class="fa-solid fa-award text-4xl text-blush-600 mb-1"></i>
+                <h2 class="text-xl font-extrabold text-blush-800">تقرير إنجاز التغذية الراجعة</h2>
+                <p class="text-xs text-gray-500">اختبار الفترة الثانية</p>
+            </div>
+            <div class="text-left text-sm text-cocoa">
+                <p>المادة: كفايات لغوية ١-١</p>
+                <p>العام الدراسي: ١٤٤٨هـ</p>
+            </div>
+        </div>
+
+        <div class="my-10 space-y-5">
+            <p class="text-lg text-cocoa">تشهد معلمة مادة كفايات لغوية ١-١ بالثانوية التاسعة والعشرين بالمدينة المنورة بأن الطالبة:</p>
+            <h3 id="print-student-name" class="text-3xl font-extrabold text-blush-800 border-b border-dashed border-blush-500 inline-block px-10 pb-2">________________________</h3>
+            <p class="text-base text-cocoa">الفصل: <strong id="print-student-class">__________</strong></p>
+            <p class="text-base text-cocoa leading-relaxed max-w-xl mx-auto pt-2">
+                قد أتمت مراجعة وتدريب <strong>التغذية الراجعة لاختبار الفترة الثانية (١٤٤٨هـ)</strong> وحصلت في التدريب التفاعلي على درجة:
+            </p>
+            <div class="inline-block bg-blush-100 border-2 border-blush-600 rounded-2xl px-10 py-3 my-2">
+                <span id="print-student-score" class="text-3xl font-extrabold text-blush-800">٠ / ٢٠</span>
+            </div>
+            <p id="print-status" class="text-base font-bold text-blush-700">التقدير: —</p>
+        </div>
+
+        <div class="flex justify-between items-end mt-16 pt-8 border-t border-sand-300 px-8">
+            <div class="text-center">
+                <p class="text-sm font-bold text-gray-500 mb-8">معلمة المادة</p>
+                <p class="text-base font-extrabold text-cocoa">أ/ حسنه العلوي</p>
+            </div>
+            <div class="text-center">
+                <p class="text-sm font-bold text-gray-500 mb-8">مديرة المدرسة</p>
+                <p class="text-base font-extrabold text-cocoa">أ/ فردوس بلال</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== التذييل الهادئ ==================== -->
+    <footer class="bg-white border-t border-sand-200 py-4 text-center text-xs text-gray-500 mt-auto no-print">
+        <p>الثانوية التاسعة والعشرون بالمدينة المنورة • معلمة المادة: أ/ حسنه العلوي • مديرة المدرسة: أ/ فردوس بلال</p>
+    </footer>
+
+    <!-- ==================== البيانات والبرمجة ==================== -->
+    <script>
+        // البيانات الدقيقة للأسئلة الـ 20 ومهاراتها وشرحها
+        const feedbackData = [
+            {
+                id: 1,
+                question: "عند تحليل كتاب مقروء، ماذا يقصد بـ \"أساليب المؤلف لمساعدة القارئ\"؟",
+                options: ["أ) الرسوم البيانية والملخصات والجداول", "ب) اسم المطبعة ونوع الورق", "ج) سعر الكتاب ومكان بيعه", "د) عدد صفحات الكتاب"],
+                answer: 0,
+                skill: "تحليل أساليب المؤلف لمساعدة القارئ",
+                explanation: "لأنها الأدوات التي يضيفها المؤلف فعلياً داخل الكتاب لتبسيط المعلومة ومساعدة القارئ، وليست بيانات نشر أو طباعة."
+            },
+            {
+                id: 2,
+                question: "للإجابة على سؤال \"أين سأجد ما أبحث عنه؟\"، يمكن للقارئ الاستعانة بـ:",
+                options: ["أ) الفهرس أو بحث معجمي", "ب) التسميع مع زميل", "ج) الهدوء والتركيز", "د) تلخيص المعلومات السابقة"],
+                answer: 0,
+                skill: "استخدام أدوات البحث والوصول للمعلومة (الفهرس والبحث المعجمي)",
+                explanation: "لأن السؤال يتعلق بمكان المعلومة داخل الكتاب، والفهرس أو البحث المعجمي هما الأداتان المخصصتان لذلك."
+            },
+            {
+                id: 3,
+                question: "عند قراءة كتاب \"شعر أو قصة\"، فإن الهدف الغالب من القراءة يكون:",
+                options: ["أ) المتعة والاستمتاع", "ب) البحث عن قانون", "ج) حل مشكلة تقنية", "د) متابعة الجديد في العلم"],
+                answer: 0,
+                skill: "تحديد الهدف الغالب من القراءة حسب نوع النص",
+                explanation: "لأن النصوص الأدبية كالشعر والقصة هدفها الأساسي التذوق الفني والمتعة، وليس البحث عن قوانين علمية أو حل مشكلات تقنية."
+            },
+            {
+                id: 4,
+                question: "ما هي الخطوة الأولى من خطوات القراءة المتعمقة التي تهدف لتحديد الأفكار الرئيسة للموضوع؟",
+                options: ["أ) استطلع", "ب) اسأل", "ج) اقرأ", "د) راجع"],
+                answer: 0,
+                skill: "معرفة الخطوة الأولى للقراءة المتعمقة (الاستطلاع)",
+                explanation: "لأن القراءة المتعمقة تبدأ أولاً بالاستطلاع السريع (قراءة العناوين والأفكار الرئيسة) لتكوين نظرة عامة قبل الدخول في التفاصيل."
+            },
+            {
+                id: 5,
+                question: "كيف يتم تنفيذ خطوة \"أجب\" بشكل صحيح وفقاً لاستراتيجية القراءة المتعمقة؟",
+                options: ["أ) بنسخ الإجابة مباشرة من الكتاب", "ب) بإغلاق الكتاب والإجابة من الذاكرة", "ج) بسؤال المعلم عن الإجابة", "د) بترك الأسئلة دون إجابة"],
+                answer: 1,
+                skill: "تطبيق خطوة «أجب» في القراءة المتعمقة",
+                explanation: "لأن هدف خطوة «أجب» هو قياس مدى استيعابك وفهمك الفعلي للمعلومة دون نسخ مباشر من النص."
+            },
+            {
+                id: 6,
+                question: "عدد خطوات القراءة المتعمقة؟",
+                options: ["أ) ثلاث", "ب) خمس", "ج) اسأل", "د) ست"],
+                answer: 1,
+                skill: "معرفة عدد خطوات القراءة المتعمقة",
+                explanation: "عدد خطوات القراءة المتعمقة خمس خطوات: استطلع، اسأل، اقرأ، أجب، راجع."
+            },
+            {
+                id: 7,
+                question: "في أي خطوة من خطوات القراءة المتعمقة يُغلق القارئ كتابه ثم يجيب من ذاكرته عن أسئلته بعد تنقيحها؟",
+                options: ["أ) استطلع", "ب) أجب", "ج) اسأل", "د) راجع"],
+                answer: 1,
+                skill: "التمييز بين خطوات القراءة المتعمقة (أجب / راجع)",
+                explanation: "خطوة «أجب» هي الخطوة التي تُختبر فيها الذاكرة والفهم بعد صياغة الأسئلة وتنقيحها."
+            },
+            {
+                id: 8,
+                question: "إحدى استراتيجيات زيادة التركيز والفهم تعتمد على حفظ المعلومات والأرقام ذات الأهمية والقواعد والقوانين والنظريات:",
+                options: ["أ) التلخيص", "ب) التسميع", "ج) الرسوم والجداول", "د) تدوين الملحوظات"],
+                answer: 1,
+                skill: "استخدام إستراتيجيات زيادة التركيز والفهم (التسميع)",
+                explanation: "لأن التسميع هو الاستراتيجية التي تعتمد على التكرار والحفظ النشط للمعلومات والأرقام والقواعد والنظريات."
+            },
+            {
+                id: 9,
+                question: "شكل من أشكال رسوم تنظيم المعلومات يُشبه الشجرة، حيث يمثل الجذع عنوان الموضوع وتمثل الفروع الأفكار الرئيسة:",
+                options: ["أ) هيكل السمكة", "ب) جداول التصنيف", "ج) شجرة الذاكرة", "د) خرائط المفاهيم"],
+                answer: 2,
+                skill: "قراءة وتفسير رسوم تنظيم المعلومات (شجرة الذاكرة)",
+                explanation: "لأن شكلها يُشبه الشجرة؛ يمثل الجذع العنوان الرئيس وتتفرع منه الأفكار الرئيسة والفرعية."
+            },
+            {
+                id: 10,
+                question: "الهدف الرئيسي من طرح (أسئلة ما قبل القراءة) هو:",
+                options: ["أ) حفظ المعلومات", "ب) تلخيص الكتاب", "ج) تحديد الهدف", "د) التأكد من الفهم"],
+                answer: 2,
+                skill: "فهم الغرض من أسئلة ما قبل القراءة",
+                explanation: "لأن طرح أسئلة ما قبل القراءة يوجّه انتباه القارئ ويساعده على معرفة ما يبحث عنه في النص."
+            },
+            {
+                id: 11,
+                question: "من الأمور التي تُراعى عند اختيار عنوان المقال أن يكون العنوان:",
+                options: ["أ) غامضاً", "ب) طويلاً مفصّلاً", "ج) قصيراً مثيراً دالاً على المحتوى", "د) مقتصراً على اسم الكاتب وتاريخ الكتابة"],
+                answer: 2,
+                skill: "اختيار العنوان المناسب للمقال",
+                explanation: "لأن العنوان الجيد للمقال يجذب القارئ ويختصر الفكرة دون غموض أو تطويل."
+            },
+            {
+                id: 12,
+                question: "أي من الخطوات التالية تشمل التأكد من صحة اللغة والإملاء وعلامات الترقيم؟",
+                options: ["أ) تخطيط الموضوع", "ب) الكتابة الأولى", "ج) المراجعة", "د) الكتابة النهائية"],
+                answer: 2,
+                skill: "التدقيق اللغوي والإملائي وعلامات الترقيم (المراجعة)",
+                explanation: "لأن المراجعة هي الخطوة المخصصة لتدقيق اللغة والإملاء وعلامات الترقيم وتصحيح الأخطاء قبل الإخراج النهائي."
+            },
+            {
+                id: 13,
+                question: "العنصر الذي يُختتم به المقال، فيلخّص أهم ما جاء فيه، أو يقدّم حلاً لمشكلة، أو يقدّم توصية، هو:",
+                options: ["أ) المقدمة", "ب) العرض", "ج) العنوان", "د) الخاتمة"],
+                answer: 3,
+                skill: "بناء عناصر المقال ووظيفة الخاتمة",
+                explanation: "لأن الخاتمة هي الجزء الأخير من المقال الذي يلخص أهم النتائج أو يقدم حلاً أو توصية."
+            },
+            {
+                id: 14,
+                question: "متى يكون اختيارك لموضوع الكتابة اختياراً موفقاً؟",
+                options: ["أ) إذا كانت ألفاظه غريبة صعبة", "ب) إذا كان عدد صفحاته كبيراً", "ج) إذا كان بعيداً عن اهتمامك", "د) إذا كانت معلوماتك عنه جيدة"],
+                answer: 3,
+                skill: "اختيار موضوع الكتابة بناءً على الخلفية المعرفية",
+                explanation: "لأن امتلاك خلفية معرفية عن الموضوع يسهّل الكتابة فيه ويجعلها أكثر عمقاً وتنظيماً."
+            },
+            {
+                id: 15,
+                question: "تبدأ .............. بفراغ في أول سطر منها بمقدار كلمة؛ للدلالة على:",
+                options: ["أ) الموضوع", "ب) الجملة", "ج) الحرف", "د) الفقرة"],
+                answer: 3,
+                skill: "تطبيق أعراف الكتابة وتنسيق الفقرة",
+                explanation: "لأن ترك فراغ بمقدار كلمة في أول السطر هو من أعراف الكتابة الدالة على بداية فقرة جديدة."
+            },
+            {
+                id: 16,
+                question: "أي الخطوات الآتية هي الخطوة الأولى في بناء الموضوع؟",
+                options: ["أ) تحديد الهدف", "ب) المراجعة", "ج) الكتابة النهائية", "د) اختيار الموضوع"],
+                answer: 3,
+                skill: "تحديد خطوات بناء الموضوع وترتيبها",
+                explanation: "لأن بناء الموضوع يبدأ باختيار الموضوع المناسب أولاً، ثم تحديد الهدف وجمع المعلومات والتخطيط والكتابة."
+            },
+            {
+                id: 17,
+                question: "إذا كان هدفك أن تُبلّغ صديقك ببعض أمورك، فمن المناسب أن تكتب إليه:",
+                options: ["أ) مقالاً صحفياً", "ب) قصيدةً", "ج) رسالةً", "د) قصةً قصيرةً"],
+                answer: 2,
+                skill: "اختيار الفن الكتابي المناسب للغرض (الرسالة)",
+                explanation: "لأن التواصل الشخصي مع صديق لإبلاغه ببعض الأمور يُعبَّر عنه بالرسالة وليس بالمقال أو القصة أو القصيدة."
+            },
+            {
+                id: 18,
+                question: "من أشكال الرسوم التخطيطية المستخدمة في تصميم مخطط الموضوع:",
+                options: ["أ) هيكل السمكة", "ب) الجدول الدوري", "ج) الرسم البياني", "د) المدرج التكراري"],
+                answer: 0,
+                skill: "تصميم مخطط الموضوع بالرسوم التخطيطية (هيكل السمكة)",
+                explanation: "لأن هيكل السمكة من أشكال الرسوم التخطيطية المعتمدة في تصميم مخطط الموضوع وتنظيم أفكاره."
+            },
+            {
+                id: 19,
+                question: "في أي خطوة يتم الاهتمام بـ \"كتابة المبيضة\" وجودة الإخراج؟",
+                options: ["أ) اختيار الموضوع", "ب) جمع المعلومات", "ج) الكتابة النهائية", "د) المراجعة"],
+                answer: 2,
+                skill: "الإخراج النهائي وكتابة المبيضة",
+                explanation: "لأنها المرحلة التي يُنقل فيها النص بعد المراجعة إلى صورته النهائية (المبيضة) مع الاهتمام بجودة الإخراج والترتيب."
+            },
+            {
+                id: 20,
+                question: "أراد كاتبٌ أن يكتب موضوعاً عن رحلة قام بها بنفسه إلى إحدى المناطق؛ فأنسب مصدر يستقي منه مادّته:",
+                options: ["أ) الصحف اليومية", "ب) الشبكة العالمية (الإنترنت)", "ج) المشاهدات والتجربة الشخصية", "د) الكتب"],
+                answer: 2,
+                skill: "اختيار مصادر المعلومات المناسبة (التجربة الشخصية والمشاهدات)",
+                explanation: "لأن الكاتب سيتحدث عن رحلة قام بها بنفسه، فأنسب مصدر وأصدقه هو ما شاهده وجربه شخصياً."
+            }
+        ];
+
+        // تخزين إجابات الطالبة في التدريب
+        let userAnswers = {};
+
+        // تهيئة الصفحة عند التحميل
+        window.onload = function() {
+            renderQuickJump();
+            renderReviewCards(feedbackData);
+            renderQuiz();
+            updateStudentData();
+        };
+
+        // التبديل بين التبويبات الثلاثة
+        function switchTab(tabName) {
+            const tabs = ['review', 'quiz', 'report'];
+            tabs.forEach(t => {
+                document.getElementById(`section-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = "tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-white text-cocoa border border-sand-200 hover:bg-blush-100 cursor-pointer";
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "tab-btn flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition whitespace-nowrap bg-blush-600 text-white shadow-sm cursor-pointer";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // توليد أزرار الانتقال السريع برقم السؤال
+        function renderQuickJump() {
+            const container = document.getElementById('quick-jump-container');
+            container.innerHTML = feedbackData.map(item => `
+                <button onclick="jumpToQuestion(${item.id})" class="w-8 h-8 rounded-lg text-xs font-bold bg-cream text-blush-700 border border-sand-200 hover:bg-blush-600 hover:text-white hover:border-blush-600 transition cursor-pointer">
+                    ${item.id}
+                </button>
+            `).join('');
+        }
+
+        // الانتقال السريع لبطاقة السؤال
+        function jumpToQuestion(id) {
+            clearSearch();
+            const card = document.getElementById(`review-card-${id}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.remove('highlight-card');
+                void card.offsetWidth; // إعادة تفعيل الحركة
+                card.classList.add('highlight-card');
+            }
+        }
+
+        // توليد بطاقات استعراض التغذية الراجعة الـ 20
+        function renderReviewCards(list) {
+            const container = document.getElementById('review-container');
+            const noResults = document.getElementById('no-results');
+
+            if (list.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+
+            container.innerHTML = list.map(item => `
+                <article id="review-card-${item.id}" class="bg-white rounded-2xl p-5 sm:p-6 border border-sand-200 shadow-sm space-y-4 transition">
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div class="flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-blush-600 text-white font-bold text-sm flex items-center justify-center shrink-0">${item.id}</span>
+                            <h3 class="font-bold text-cocoa text-base leading-relaxed pt-0.5">${item.question}</h3>
+                        </div>
+                    </div>
+
+                    <!-- المهارة المستهدفة -->
+                    <div class="flex items-center gap-2 text-xs font-bold text-blush-800 bg-sand-100/80 border border-sand-200 px-3.5 py-2 rounded-xl w-fit">
+                        <i class="fa-solid fa-bullseye text-blush-600"></i>
+                        <span>المهارة المستهدفة: ${item.skill}</span>
+                    </div>
+
+                    <!-- الإجابة الصحيحة والشرح -->
+                    <div class="bg-blush-100 border border-blush-200 rounded-xl p-4 space-y-1.5">
+                        <p class="text-sm font-bold text-blush-800">
+                            <i class="fa-solid fa-circle-check ml-1.5 text-blush-600"></i>
+                            الإجابة الصحيحة: ${item.options[item.answer]}
+                        </p>
+                        <p class="text-sm text-cocoa leading-relaxed pr-6">
+                            <strong class="text-blush-700">التوضيح:</strong> ${item.explanation}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // البحث في بطاقات التغذية الراجعة
+        function filterReviewCards() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search-btn');
+            const countEl = document.getElementById('search-count');
+
+            if (!query) {
+                clearBtn.classList.add('hidden');
+                countEl.classList.add('hidden');
+                renderReviewCards(feedbackData);
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            const filtered = feedbackData.filter(item =>
+                item.question.toLowerCase().includes(query) ||
+                item.skill.toLowerCase().includes(query) ||
+                item.explanation.toLowerCase().includes(query) ||
+                item.options[item.answer].toLowerCase().includes(query) ||
+                String(item.id) === query
+            );
+
+            countEl.classList.remove('hidden');
+            countEl.innerText = `نتائج البحث: ${filtered.length} من أصل ٢٠ سؤالاً`;
+            renderReviewCards(filtered);
+        }
+
+        // مسح البحث
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            document.getElementById('search-count').classList.add('hidden');
+            renderReviewCards(feedbackData);
+        }
+
+        // توليد أسئلة تدريب التغذية الراجعة
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = feedbackData.map((q, qIdx) => `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-sand-200 shadow-sm space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-blush-600 text-white font-bold text-sm flex items-center justify-center shrink-0">${q.id}</span>
+                        <h4 class="font-bold text-cocoa text-base leading-relaxed pt-0.5">${q.question}</h4>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${q.options.map((opt, oIdx) => `
+                            <button onclick="selectAnswer(${qIdx}, ${oIdx})" class="opt-btn-${qIdx} text-right px-4 py-3 rounded-xl bg-cream border border-sand-200 hover:border-blush-500 hover:bg-blush-100 transition text-sm font-medium text-cocoa cursor-pointer">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${qIdx}" class="hidden rounded-xl p-4 text-sm leading-relaxed space-y-1.5"></div>
+                </div>
+            `).join('');
+        }
+
+        // التحقق الفوري من الإجابة وإظهار التغذية الراجعة مباشرة
+        function selectAnswer(qIdx, oIdx) {
+            if (userAnswers.hasOwnProperty(qIdx)) return;
+
+            userAnswers[qIdx] = oIdx;
+            const q = feedbackData[qIdx];
+            const isCorrect = (oIdx === q.answer);
+
+            const buttons = document.querySelectorAll(`.opt-btn-${qIdx}`);
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-blush-500', 'hover:bg-blush-100', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                if (idx === q.answer) {
+                    btn.classList.remove('bg-cream', 'border-sand-200', 'text-cocoa');
+                    btn.classList.add('bg-[#E8F1EC]', 'border-[#739683]', 'text-[#2D4B3B]', 'font-bold');
+                } else if (idx === oIdx && !isCorrect) {
+                    btn.classList.remove('bg-cream', 'border-sand-200', 'text-cocoa');
+                    btn.classList.add('bg-blush-100', 'border-blush-500', 'text-blush-800', 'font-bold');
+                }
+            });
+
+            const feedbackEl = document.getElementById(`feedback-${qIdx}`);
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackEl.className = "rounded-xl p-4 text-sm leading-relaxed space-y-1.5 bg-[#EFF5F1] border border-[#C5D8CD] text-[#2D4B3B]";
+                feedbackEl.innerHTML = `
+                    <p><strong><i class="fa-solid fa-circle-check ml-1"></i> إجابة صحيحة! أحسنتِ.</strong></p>
+                    <p>${q.explanation}</p>
+                    <p class="text-xs opacity-85 pt-0.5"><i class="fa-solid fa-bullseye ml-1"></i> المهارة: ${q.skill}</p>
+                `;
+            } else {
+                feedbackEl.className = "rounded-xl p-4 text-sm leading-relaxed space-y-1.5 bg-blush-100 border border-blush-200 text-blush-800";
+                feedbackEl.innerHTML = `
+                    <p><strong><i class="fa-solid fa-circle-xmark ml-1"></i> إجابة غير صحيحة.</strong> الصواب هو: <u>${q.options[q.answer]}</u></p>
+                    <p class="text-cocoa">${q.explanation}</p>
+                    <p class="text-xs text-blush-700 pt-0.5"><i class="fa-solid fa-bullseye ml-1"></i> المهارة: ${q.skill}</p>
+                `;
+            }
+
+            updateProgress();
+        }
+
+        // تحديث شريط التقدم والنتائج وتقرير الطباعة
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            Object.keys(userAnswers).forEach(qIdx => {
+                if (userAnswers[qIdx] === feedbackData[qIdx].answer) correctCount++;
+                else wrongCount++;
+            });
+
+            document.getElementById('progress-text').innerText = `${answeredCount} من ٢٠ سؤالاً`;
+            document.getElementById('score-correct').innerText = correctCount;
+            document.getElementById('score-wrong').innerText = wrongCount;
+            document.getElementById('progress-bar').style.width = `${(answeredCount / 20) * 100}%`;
+
+            // تحديث معاينة التقرير وقالب الطباعة
+            document.getElementById('preview-answered').innerText = `${answeredCount} من ٢٠`;
+            document.getElementById('preview-score').innerText = `${correctCount} / ٢٠`;
+            document.getElementById('print-student-score').innerText = `${correctCount} / ٢٠`;
+
+            const printStatus = document.getElementById('print-status');
+            if (correctCount >= 18) {
+                printStatus.innerText = "التقدير: ممتاز (إتقان متميز)";
+            } else if (correctCount >= 15) {
+                printStatus.innerText = "التقدير: جيد جداً (إتقان جيد)";
+            } else if (correctCount >= 12) {
+                printStatus.innerText = "التقدير: جيد";
+            } else {
+                printStatus.innerText = "التقدير: تحتاج لمزيد من المراجعة";
+            }
+
+            if (answeredCount === 20) {
+                const summary = document.getElementById('quiz-summary');
+                summary.classList.remove('hidden');
+                document.getElementById('final-score-display').innerText = `${correctCount} / ٢٠`;
+
+                const msg = document.getElementById('final-feedback-msg');
+                if (correctCount >= 18) {
+                    msg.innerText = "مبارك لكِ هذا الإتقان الرائع وفهمكِ الدقيق لجميع المهارات.";
+                } else if (correctCount >= 14) {
+                    msg.innerText = "أداء جميل جداً، يمكنكِ مراجعة الأسئلة التي أخطأتِ فيها لتثبيتها.";
+                } else {
+                    msg.innerText = "بداية طيبة، ننصحكِ بمراجعة تبويب التغذية الراجعة ثم إعادة المحاولة.";
+                }
+            }
+        }
+
+        // إعادة التدريب
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('quiz-summary').classList.add('hidden');
+            renderQuiz();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تحديث اسم الطالبة والفصل في المعاينة والطباعة
+        function updateStudentData() {
+            const name = document.getElementById('student-name').value.trim();
+            const sClass = document.getElementById('student-class').value.trim();
+
+            document.getElementById('preview-name').innerText = name || "لم يُكتب بعد";
+            document.getElementById('preview-class').innerText = sClass || "لم يُكتب بعد";
+
+            document.getElementById('print-student-name').innerText = name || "________________________";
+            document.getElementById('print-student-class').innerText = sClass || "__________";
+        }
+    </script>
+</body>
+</html>
